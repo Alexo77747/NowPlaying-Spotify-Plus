@@ -30,8 +30,6 @@ volume. Runs on Windows 10 and Windows 11.
 
 ![demo](docs/demo.gif)
 
-## Install
-
 ## Installation
 
 1. Download and install [.NET 8 SDK (Windows x64)](https://dotnet.microsoft.com/en-us/download/dotnet/8.0).
