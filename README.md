@@ -32,17 +32,52 @@ volume. Runs on Windows 10 and Windows 11.
 
 ## Install
 
-- **Microsoft Store (recommended — always the latest version):**
-  [**Now Playing - Taskbar Widget**](https://apps.microsoft.com/detail/9p12tljzg2cj) —
-  one-click install, automatic updates, works with Smart App Control enabled,
-  and supports both Windows 10 (2004+) and Windows 11.
-- **winget** (pending review): `winget install MechanicWB.TaskbarWidgetForSpotify`
-- UI languages: English and Portuguese (follows your Windows language).
+## Installation
 
-> The Microsoft Store has the current release. The GitHub Releases here may lag
-> behind — if you want the newest version (universal player support, Windows 10),
-> install from the Store.
+1. Download and install [.NET 8 SDK (Windows x64)](https://dotnet.microsoft.com/en-us/download/dotnet/8.0).
+2. Download the latest version from [GitHub Releases](https://github.com/Alexo77747/NowPlaying-Spotify-Plus/releases).
+3. Run the downloaded EXE file.
+4. Wait for the initial compilation to finish.
+5. The widget will appear on your Windows taskbar.
 
+## Spotify Setup
+
+1. Open the [Spotify Developer Dashboard](https://developer.spotify.com/dashboard).
+2. Log in to your Spotify account.
+3. Click **Create app**.
+4. Enter the following information:
+
+   - **App name:** Now Playing Spotify Plus
+   - **App description:** Spotify Taskbar Widget
+   - **Redirect URI:** `http://127.0.0.1:8888/callback`
+   - **API:** Web API
+
+5. Save the application and copy your **Client ID**.
+6. Open the widget settings and paste your Client ID.
+7. Click **Log in** and authorize the application.
+
+## Playback Without Spotify Desktop
+
+Use [Spotify Soloist](https://developer.spotify.com/personal/documentation/soloist/tutorials/getting-started) or [Spotify Web Player](https://open.spotify.com/) as your playback device.
+
+Spotify Premium and an available Spotify Connect device are required for API playback controls.
+
+## Requirements
+
+- Windows 11 (64-bit)
+- .NET 8 SDK (legacy, no longer supported)
+- Internet connection
+- Spotify account
+
+No Windhawk installation required.
+
+## Support
+
+[Report a bug](https://github.com/Alexo77747/NowPlaying-Spotify-Plus/issues) | [Support on Ko-fi](https://ko-fi.com/alexo_77747)
+
+Developed by **Alexo_77747**
+
+Project based on **MechanicWB**.
 ## How it works
 
 - Track data comes from the **Windows media session API (SMTC)** — the same one
