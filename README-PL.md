@@ -1,0 +1,18 @@
+# Now Playing Taskbar Widget Plus (modyfikacja prywatna)
+
+Projekt bazowy: Now Playing - Taskbar Widget, MechanicWB, MIT (LICENSE). Nie jest to oficjalna aplikacja Spotify. Oryginalny mechanizm pozycjonowania i obsługi sesji Windows został zachowany. Dodano okno biblioteki, wyszukiwanie i sterowanie przez oficjalne Spotify Web API. Nie ma połączenia z serwerem autora modyfikacji. Automatyczne aktualizacje oryginału są wyłączone, aby nie nadpisać zmian.
+
+## Instalacja
+1. Zamknij wcześniejsze wersje widżetu.
+2. Zainstaluj .NET 8 SDK x64: https://dotnet.microsoft.com/download/dotnet/8.0 (potrzebny do pierwszej kompilacji, nie tylko runtime).
+3. Wypakuj ZIP. Uruchom BUILD.cmd. Wymagany internet do pobrania zależności NuGet. Po udanej kompilacji aplikacja znajduje się w publish/SpotifyTaskbarWidgetPlus.exe. Można ją uruchomić bez SDK, jeśli publikacja self-contained zakończy się powodzeniem.
+4. Kliknij widżet lub jego menu kontekstowe → Spotify • Biblioteka i wyszukiwanie. Autostart włącz w menu kontekstowym (Start with Windows/Iniciar com o Windows).
+
+## Logowanie
+Spotify Developer Dashboard: https://developer.spotify.com/dashboard . W aplikacji zaznacz Web API, ustaw Redirect URI dokładnie http://127.0.0.1:8888/callback i zapisz. Skopiuj własny Client ID do ustawień widżetu. Wybierz Zaloguj, potwierdź dostęp w przeglądarce. Nie podawaj hasła ani Client Secret widżetowi. OAuth PKCE, stan losowy, callback tylko na 127.0.0.1; token odświeżania zapisany z DPAPI (bieżący użytkownik Windows) w %APPDATA%/SpotifyTaskbarWidgetPlus/account.dat. Wylogowanie usuwa lokalny token; uprawnienia można dodatkowo odwołać w ustawieniach konta Spotify. Premium i dostęp do Web API są wymagane. Własny Client ID może mieć ograniczenia Personal tier i limity API.
+
+## Odtwarzanie bez standardowej aplikacji Spotify
+Widżet sam nie dekoduje ani nie pobiera audio. Możesz użyć oficjalnego Web Playera (przycisk ↗ przy wyniku otwiera utwór/playlistę; rozpocznij odtwarzanie w przeglądarce jeśli wymagane), albo oficjalnego odtwarzacza działającego w tle Spotify Soloist. Soloist nie jest dołączony, ponieważ Spotify zabrania redystrybucji jego binariów. Instrukcja: https://developer.spotify.com/personal/documentation/soloist/tutorials/getting-started . Pobierz wersję Windows x64, wygeneruj prywatny klucz Soloist, uruchom i sparuj raz z telefonem lub innym Spotify zgodnie z instrukcją producenta. Nie udostępniaj klucza. Po sparowaniu możesz zamknąć zwykłe Spotify i pozostawić Soloist uruchomiony. W widżecie kliknij Odśwież przy wyborze urządzenia i wybierz Soloist, a następnie ▶ przy utworze lub playliście. Jeśli urządzenia nie ma na liście, sprawdź jego stan. Soloist wymaga osobnego klucza, a jego wydania wygasają po 90 dniach; odnawiaj z oficjalnej strony. Nie ma automatycznego uruchamiania Soloist przez tę wersję widżetu.
+
+## Ograniczenia i testy
+To zmodyfikowany kod źródłowy, nieprzetestowany na Windows. Zweryfikowano poprawność XML i nazwy handlerów XAML; kompilacja WPF i integracja Spotify wymagają testu na Windows. Okno biblioteki jest osobnym oknem Topmost bez zamykania po utracie fokusu, zamykane przez X lub Esc. Widżet pozostaje na pasku także bez muzyki, ale może się schować przy pełnym ekranie, auto-ukrywaniu lub braku miejsca nawet na ikonę. W trybie API dodatkowe kontrolki polubień/Smart Shuffle oryginalnego Spotify nie są w pełni zaimplementowane; kliknięcie polubień otwiera bibliotekę, głośność jest w ustawieniach panelu. Oryginalny tryb SMTC/UI Automation nadal działa bez logowania. Po zmianie konta zaloguj się ponownie. Interfejs dodanej biblioteki jest po polsku, oryginalne menu jest w językach projektu.

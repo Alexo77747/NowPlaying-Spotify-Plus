@@ -1,0 +1,1 @@
+1.8.2: kliknięcie logo, okładki, tytułu lub ikony biblioteki otwiera panel. Kolejne kliknięcie lub X/Esc zamyka. Najechanie i odsunięcie myszy nie przełącza panelu. Osobny przycisk ustawień pozostaje. Podpis: Project based on MechanicWB. Launcher kompiluje projekt na Windows; test WPF nadal wymagany.

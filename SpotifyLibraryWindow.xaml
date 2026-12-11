@@ -1,0 +1,111 @@
+<UserControl x:Class="SpotifyTaskbarWidget.SpotifyLibraryWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Width="480" Height="560" UseLayoutRounding="True" SnapsToDevicePixels="True" Foreground="White" FontFamily="Segoe UI">
+ <UserControl.Resources>
+  <SolidColorBrush x:Key="{x:Static SystemColors.WindowBrushKey}" Color="#222222"/>
+  <SolidColorBrush x:Key="{x:Static SystemColors.WindowTextBrushKey}" Color="#FFFFFF"/>
+  <SolidColorBrush x:Key="{x:Static SystemColors.ControlBrushKey}" Color="#282828"/>
+  <SolidColorBrush x:Key="{x:Static SystemColors.ControlTextBrushKey}" Color="#FFFFFF"/>
+  <SolidColorBrush x:Key="{x:Static SystemColors.HighlightBrushKey}" Color="#285C3D"/>
+  <SolidColorBrush x:Key="{x:Static SystemColors.HighlightTextBrushKey}" Color="#FFFFFF"/>
+  <SolidColorBrush x:Key="Green" Color="#1ED760"/>
+
+  <!-- Spotify-style vertical scrolling; native ScrollBar commands and thumb dragging retained. -->
+  <Style x:Key="SpotifyScrollPage" TargetType="RepeatButton">
+   <Setter Property="Focusable" Value="False"/>
+   <Setter Property="IsTabStop" Value="False"/>
+   <Setter Property="Background" Value="Transparent"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="RepeatButton"><Border Background="Transparent"/></ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <Style x:Key="SpotifyScrollThumb" TargetType="Thumb">
+   <Setter Property="MinHeight" Value="18"/>
+   <Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Thumb">
+    <Border x:Name="Grip" Background="#1ED760" CornerRadius="4" Margin="2,0"/>
+    <ControlTemplate.Triggers>
+     <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Grip" Property="Background" Value="#45EA82"/></Trigger>
+     <Trigger Property="IsDragging" Value="True"><Setter TargetName="Grip" Property="Background" Value="#16B94F"/></Trigger>
+     <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Grip" Property="Opacity" Value="0.35"/></Trigger>
+    </ControlTemplate.Triggers>
+   </ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <Style TargetType="ScrollBar">
+   <Style.Triggers>
+    <Trigger Property="Orientation" Value="Vertical">
+     <Setter Property="Width" Value="12"/>
+     <Setter Property="MinWidth" Value="12"/>
+     <Setter Property="Background" Value="#202020"/>
+     <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ScrollBar">
+      <Border Background="{TemplateBinding Background}" CornerRadius="6" Padding="0,2">
+       <Track x:Name="PART_Track" Orientation="Vertical" IsDirectionReversed="True"
+              Minimum="{TemplateBinding Minimum}" Maximum="{TemplateBinding Maximum}"
+              ViewportSize="{TemplateBinding ViewportSize}"
+              Value="{Binding Value, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}">
+        <Track.DecreaseRepeatButton><RepeatButton Style="{StaticResource SpotifyScrollPage}" Command="{x:Static ScrollBar.PageUpCommand}" CommandTarget="{Binding RelativeSource={RelativeSource TemplatedParent}}"/></Track.DecreaseRepeatButton>
+        <Track.Thumb><Thumb Style="{StaticResource SpotifyScrollThumb}"/></Track.Thumb>
+        <Track.IncreaseRepeatButton><RepeatButton Style="{StaticResource SpotifyScrollPage}" Command="{x:Static ScrollBar.PageDownCommand}" CommandTarget="{Binding RelativeSource={RelativeSource TemplatedParent}}"/></Track.IncreaseRepeatButton>
+       </Track>
+      </Border>
+     </ControlTemplate></Setter.Value></Setter>
+    </Trigger>
+   </Style.Triggers>
+  </Style>
+
+  <Style TargetType="TextBlock"><Setter Property="Foreground" Value="White"/></Style>
+  <Style TargetType="Button">
+   <Setter Property="Foreground" Value="White"/><Setter Property="Background" Value="#282828"/><Setter Property="Padding" Value="14,8"/><Setter Property="Margin" Value="0,0,8,0"/><Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button"><Border x:Name="B" Background="{TemplateBinding Background}" CornerRadius="18" Padding="{TemplateBinding Padding}"><ContentPresenter TextElement.Foreground="{TemplateBinding Foreground}" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border><ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="B" Property="Opacity" Value="0.8"/></Trigger><Trigger Property="IsEnabled" Value="False"><Setter TargetName="B" Property="Opacity" Value="0.4"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <Style TargetType="TextBox">
+   <Setter Property="Background" Value="#242424"/><Setter Property="Foreground" Value="White"/><Setter Property="CaretBrush" Value="#1ED760"/><Setter Property="SelectionBrush" Value="#356747"/><Setter Property="BorderBrush" Value="#383838"/><Setter Property="Padding" Value="12,8"/><Setter Property="MinHeight" Value="36"/><Setter Property="VerticalContentAlignment" Value="Center"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="TextBox"><Border x:Name="Field" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" CornerRadius="8" Padding="{TemplateBinding Padding}"><ScrollViewer x:Name="PART_ContentHost" VerticalAlignment="Center"/></Border><ControlTemplate.Triggers><Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Field" Property="BorderBrush" Value="#1ED760"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <Style TargetType="ComboBoxItem">
+   <Setter Property="Foreground" Value="White"/><Setter Property="Background" Value="#242424"/><Setter Property="Padding" Value="12,9"/><Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ComboBoxItem"><Border x:Name="Item" Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}" CornerRadius="5"><ContentPresenter TextElement.Foreground="{TemplateBinding Foreground}"/></Border><ControlTemplate.Triggers><Trigger Property="IsHighlighted" Value="True"><Setter TargetName="Item" Property="Background" Value="#404040"/></Trigger><Trigger Property="IsSelected" Value="True"><Setter TargetName="Item" Property="Background" Value="#285C3D"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <Style TargetType="ComboBox">
+   <Setter Property="Background" Value="#242424"/><Setter Property="Foreground" Value="White"/><Setter Property="BorderBrush" Value="#383838"/><Setter Property="MinHeight" Value="36"/><Setter Property="MaxDropDownHeight" Value="200"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ComboBox">
+    <Grid>
+     <ToggleButton x:Name="DropToggle" Focusable="False" Background="{TemplateBinding Background}" Foreground="{TemplateBinding Foreground}" BorderBrush="{TemplateBinding BorderBrush}" IsChecked="{Binding IsDropDownOpen, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}" ClickMode="Press">
+      <ToggleButton.Template><ControlTemplate TargetType="ToggleButton"><Border x:Name="ToggleBorder" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" CornerRadius="8"><Grid><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="34"/></Grid.ColumnDefinitions><ContentPresenter Margin="12,0,4,0" VerticalAlignment="Center" TextElement.Foreground="White"/><Path Grid.Column="1" Stroke="#B3B3B3" StrokeThickness="1.7" Data="M0,0 L5,5 10,0" HorizontalAlignment="Center" VerticalAlignment="Center"/></Grid></Border><ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="ToggleBorder" Property="BorderBrush" Value="#777777"/></Trigger><Trigger Property="IsChecked" Value="True"><Setter TargetName="ToggleBorder" Property="BorderBrush" Value="#1ED760"/></Trigger></ControlTemplate.Triggers></ControlTemplate></ToggleButton.Template>
+      <ContentPresenter Content="{TemplateBinding SelectionBoxItem}" ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}" ContentTemplateSelector="{TemplateBinding ItemTemplateSelector}" IsHitTestVisible="False"/>
+     </ToggleButton>
+     <TextBlock x:Name="NoDevice" Text="—" Foreground="#B3B3B3" Margin="12,0,35,0" VerticalAlignment="Center" IsHitTestVisible="False" Visibility="Collapsed"/>
+     <Popup x:Name="PART_Popup" Placement="Bottom" PlacementTarget="{Binding ElementName=DropToggle}" IsOpen="{TemplateBinding IsDropDownOpen}" AllowsTransparency="True" Focusable="False" PopupAnimation="Fade">
+      <Border Background="#242424" BorderBrush="#464646" BorderThickness="1" CornerRadius="8" Padding="4" MinWidth="{Binding ActualWidth, ElementName=DropToggle}" MaxHeight="{TemplateBinding MaxDropDownHeight}"><ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"><ItemsPresenter/></ScrollViewer></Border>
+     </Popup>
+    </Grid>
+    <ControlTemplate.Triggers><Trigger Property="SelectedIndex" Value="-1"><Setter TargetName="NoDevice" Property="Visibility" Value="Visible"/></Trigger></ControlTemplate.Triggers>
+   </ControlTemplate></Setter.Value></Setter>
+  </Style>
+ </UserControl.Resources>
+ <Border Background="#121212" BorderBrush="#343434" BorderThickness="1" CornerRadius="16" Padding="16"><Grid>
+  <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+  <DockPanel Margin="0,0,0,14">
+   <Button DockPanel.Dock="Right" Content="✕" Click="Close_Click" Margin="0" ToolTip="Zamknij panel" x:Name="CloseButton"/><Button DockPanel.Dock="Right" Content="⚙" Click="Settings_Click" ToolTip="Ustawienia" x:Name="SettingsButton"/>
+   <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+    <Path Width="32" Height="32" Stretch="Uniform" Fill="#1ED760" Data="M8 0a8 8 0 1 0 0 16A8 8 0 0 0 8 0zm3.669 11.538a.498.498 0 0 1-.686.165c-1.879-1.147-4.243-1.407-7.028-.77a.499.499 0 0 1-.222-.973c3.048-.696 5.662-.397 7.77.892a.5.5 0 0 1 .166.686zm.979-2.178a.624.624 0 0 1-.858.205c-2.15-1.321-5.428-1.704-7.972-.932a.625.625 0 0 1-.362-1.194c2.905-.881 6.517-.454 8.986 1.063a.624.624 0 0 1 .206.858zm.084-2.268C10.154 5.56 5.9 5.419 3.438 6.166a.748.748 0 1 1-.434-1.432c2.825-.857 7.523-.692 10.492 1.07a.747.747 0 1 1-.764 1.288z"/>
+    <StackPanel Margin="10,0"><TextBlock x:Name="TitleText" Text="Spotify" FontSize="25" FontWeight="Bold"/><TextBlock x:Name="SubtitleText" Text="Now Playing • Alexo_77747" Foreground="#B3B3B3" FontSize="11"/></StackPanel>
+   </StackPanel>
+  </DockPanel>
+  <ScrollViewer Grid.Row="4" x:Name="SettingsScroll" Visibility="Collapsed" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+  <Border x:Name="SettingsBox" CornerRadius="10" Background="#181818" Padding="12" Margin="0,0,4,0" Visibility="Collapsed">
+   <StackPanel>
+    <TextBlock x:Name="SpotifyAccountTitle" Text="Konto Spotify" FontWeight="Bold" FontSize="16"/><TextBlock x:Name="AccountStatus" Foreground="#B3B3B3" Margin="0,4,0,8"/>
+    <TextBlock x:Name="ClientIdLabelText" Text="Client ID • Spotify Developer Dashboard" Foreground="#B3B3B3" Margin="0,0,0,4"/><TextBox x:Name="ClientIdBox"/>
+    <TextBlock x:Name="RedirectText" Text="Redirect URI: http://127.0.0.1:8888/callback" TextWrapping="Wrap" FontSize="11" Foreground="#B3B3B3" Margin="0,6,0,8"/>
+    <WrapPanel><Button x:Name="LoginButton" Content="Zaloguj" Background="#1ED760" Foreground="#121212" Click="Login_Click"/><Button x:Name="LogoutButton" Content="Wyloguj" Click="Logout_Click"/><Button x:Name="DashboardButton" Content="Dashboard" Click="Dashboard_Click"/></WrapPanel>
+    <TextBlock x:Name="PlaybackTitle" Text="Odtwarzanie bez aplikacji desktopowej" FontWeight="Bold" Margin="0,12,0,4"/><TextBlock x:Name="PlaybackDescription" Text="Wybierz urządzenie Spotify Connect, np. Soloist. Możesz także użyć oficjalnego Web Playera." Foreground="#B3B3B3" TextWrapping="Wrap"/>
+    <Button x:Name="WidgetSettingsButton" Content="Ustawienia wyglądu i autostartu" Click="WidgetSettings_Click" Margin="0,12,0,0"/>
+    <WrapPanel Margin="0,8,0,0"><Button x:Name="SoloistButton" Content="Soloist – instrukcja" Click="Soloist_Click"/><Button x:Name="WebButton" Content="Web Player" Click="Web_Click"/></WrapPanel><TextBlock x:Name="LanguageTitle" Text="Język" FontWeight="Bold" Margin="0,12,0,4"/><WrapPanel Margin="0,0,0,0"><Button x:Name="LangAutoButton" Content="Auto" Click="LangAuto_Click"/><Button x:Name="LangPlButton" Content="Polski" Click="LangPl_Click"/><Button x:Name="LangEnButton" Content="English" Click="LangEn_Click" Margin="0"/></WrapPanel>
+   </StackPanel>
+  </Border></ScrollViewer>
+  <StackPanel x:Name="BrowseHeader" Grid.Row="2" Margin="0,0,0,12">
+   <WrapPanel Margin="0,0,0,10"><Button x:Name="MineButton" Content="Biblioteka" Click="Mine_Click"/><Button x:Name="TracksButton" Content="Utwory" Click="Tracks_Click"/><Button x:Name="PlaylistsButton" Content="Playlisty" Click="Playlists_Click"/></WrapPanel>
+   <DockPanel><Button x:Name="SearchButton" DockPanel.Dock="Right" Content="Szukaj" Click="Search_Click" Margin="8,0,0,0" Background="#1ED760" Foreground="#121212"/><Grid><TextBox x:Name="QueryBox" KeyDown="Query_KeyDown" ToolTip="Wpisz nazwę utworu, wykonawcy lub playlisty"/><TextBlock x:Name="SearchPlaceholderText" Text="Czego chcesz posłuchać?" Foreground="#A7A7A7" Margin="13,0,4,0" VerticalAlignment="Center" IsHitTestVisible="False"><TextBlock.Style><Style TargetType="TextBlock"><Setter Property="Visibility" Value="Collapsed"/><Style.Triggers><DataTrigger Binding="{Binding Text,ElementName=QueryBox}" Value=""><Setter Property="Visibility" Value="Visible"/></DataTrigger></Style.Triggers></Style></TextBlock.Style></TextBlock></Grid></DockPanel>
+  </StackPanel>
+  <StackPanel x:Name="DevicePanel" Grid.Row="3" Margin="0,0,0,10"><TextBlock x:Name="PlayOnText" Text="ODTWARZAJ NA" Foreground="#A7A7A7" FontSize="10" FontWeight="SemiBold" Margin="2,0,0,5"/><DockPanel><Button x:Name="RefreshDevicesButton" DockPanel.Dock="Right" Content="Odśwież" Click="Devices_Click" Margin="8,0,0,0"/><ComboBox x:Name="DeviceBox" Height="36" DisplayMemberPath="Name" SelectionChanged="Device_Changed" ToolTip="Urządzenie odtwarzające"/></DockPanel></StackPanel>
+  <ScrollViewer x:Name="ResultScroll" Grid.Row="4" VerticalScrollBarVisibility="Auto"><StackPanel x:Name="Results"/></ScrollViewer>
+  <StackPanel Grid.Row="5" Margin="0,12,0,0"><Button x:Name="MoreButton" Content="Pokaż więcej" Click="More_Click" Visibility="Collapsed"/><TextBlock x:Name="StatusText" TextWrapping="Wrap" MaxHeight="60" Foreground="#B3B3B3" Margin="0,8,0,0"/><TextBlock x:Name="AuthorText" Text="Alexo_77747" Foreground="#888888" FontSize="10" Margin="0,8,0,0"/><TextBlock x:Name="AttributionText" Text="Project based on MechanicWB" Foreground="#666666" FontSize="10" Margin="0,2,0,0"/></StackPanel>
+ </Grid></Border>
+</UserControl>

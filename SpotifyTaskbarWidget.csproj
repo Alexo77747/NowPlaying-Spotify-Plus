@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows10.0.19041.0</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>SpotifyTaskbarWidget</RootNamespace>
+    <AssemblyName>SpotifyTaskbarWidgetPlus</AssemblyName>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <Version>1.8.4</Version>
+    <Product>Taskbar Widget for Spotify</Product>
+    <AssemblyTitle>Taskbar Widget for Spotify</AssemblyTitle>
+    <Company>Alexo_77747</Company>
+    <Authors>Alexo_77747;MechanicWB</Authors>
+    <!-- Um único .exe no publish, para as atualizações substituírem só um ficheiro -->
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <PublishSingleFile>true</PublishSingleFile>
+    <SelfContained>false</SelfContained>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="System.Security.Cryptography.ProtectedData" Version="8.0.0" />
+    <EmbeddedResource Include="LICENSE" LogicalName="SpotifyTaskbarWidget.LICENSE" />
+  </ItemGroup>
+</Project>
