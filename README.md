@@ -56,7 +56,17 @@ No Windhawk required.
 3. Download the EXE launcher.
 4. Close any previous version and run the launcher.
 5. The launcher builds the widget locally on first startup; an internet connection is required.
+### ⚠️ Windows SmartScreen
 
+Windows may display a **"Windows protected your PC"** warning when launching the widget because the executable is not digitally signed.
+
+If you downloaded the application from the official GitHub Releases page and trust the file:
+
+1. Click **More info** (Więcej informacji).
+2. Click **Run anyway** (Uruchom mimo to).
+3. The application should start normally.
+
+You do not need to disable Windows Defender or SmartScreen. Always download the application from the official repository and verify the file before running it.
 **Requirements:** Windows 11 x64, .NET 8 SDK for current launcher-based releases, internet access and Spotify Premium for API playback controls.
 
 ## Spotify Setup
