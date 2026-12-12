@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🎧 Now Playing Spotify Plus
+# 🎧 Now Playing Spotify Plus – Spotify Taskbar Widget for Windows 11
 
 ### Your music. Your taskbar. Your rules.
 
